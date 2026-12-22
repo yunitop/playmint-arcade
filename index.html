@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PlayMint — Free One-Minute Browser Games | Rally 60, Merge Pulse, WordMint Daily, Holo Match</title>
+  <meta name="description" content="PlayMint is a tiny arcade of four free one-minute browser games: Rally 60 arcade tennis, Merge Pulse mini 2048, WordMint Daily five-letter word puzzle and Holo Match memory cards. No downloads, no sign-up — works on mobile and desktop.">
+  <meta name="theme-color" content="#f4f7f3">
+  <meta name="google-adsense-account" content="ca-pub-8178038610908076">
+  <meta property="og:title" content="PlayMint — One-Minute Browser Games">
+  <meta property="og:description" content="Four free bite-sized arcade games — a 60-second tennis rally, a mini 2048, a daily five-letter word puzzle, and a holographic memory match.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://playmint-arcade.vercel.app/">
+  <meta property="og:site_name" content="PlayMint">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://playmint-arcade.vercel.app/og-image.png">
+  <link rel="canonical" href="https://playmint-arcade.vercel.app/">
+  <meta property="og:image" content="https://playmint-arcade.vercel.app/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <script>
+    (function () {
+      try {
+        var p = JSON.parse(localStorage.getItem('pm:prefs') || '{}');
+        var t = p.theme || 'system';
+        var dark = t === 'dark' || (t === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+        document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+        if (p.lang) document.documentElement.lang = p.lang;
+      } catch (e) {}
+    })();
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "PlayMint",
+    "url": "https://playmint-arcade.vercel.app/",
+    "description": "Free one-minute browser games: Rally 60, Merge Pulse, WordMint Daily and Holo Match.",
+    "inLanguage": ["en", "ko", "ja", "zh-TW", "vi"]
+  }
+  </script>
+</head>
+<body data-page="hub">
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="/" aria-label="PlayMint">
+        <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true">
+          <defs>
+            <linearGradient id="pmg" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#5ff0b4"/>
+              <stop offset="1" stop-color="#0b9a68"/>
+            </linearGradient>
+          </defs>
+          <rect x="2" y="2" width="60" height="60" rx="17" fill="url(#pmg)"/>
+          <path d="M25 19.5v25L45 32z" fill="#fff"/>
+          <circle cx="48" cy="17" r="5.5" fill="#ffd43b"/>
+        </svg>
+        <span class="brand-name">Play<span>Mint</span></span>
+      </a>
+      <nav class="main-nav" aria-label="Primary">
+        <a href="/" data-i18n="nav.games" aria-current="page">Games</a>
+        <a href="/games/wordmint" data-i18n="nav.daily">Daily Puzzle</a>
+      </nav>
+      <div class="header-controls">
+        <div class="lang-picker">
+          <select id="lang-select" data-i18n-aria="a11y.lang" aria-label="Language"></select>
+        </div>
+        <button id="sound-btn" class="icon-btn" type="button" aria-pressed="false" data-i18n-aria="a11y.sound" aria-label="Toggle sound effects">
+          <svg class="icon-sound-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6.5 9H3v6h3.5L11 19V5Z"/><path d="m16 9 5 6m0-6-5 6"/></svg>
+          <svg class="icon-sound-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6.5 9H3v6h3.5L11 19V5Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>
+        </button>
+        <button id="theme-btn" class="icon-btn" type="button" aria-pressed="false" data-i18n-aria="a11y.theme" aria-label="Toggle light or dark theme">
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7Z"/></svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="hub-main">
+    <div class="wrap">
+      <div class="ad-slot ad-wide" data-slot="top"></div>
+
+      <section class="hero">
+        <div class="hero-copy">
+          <span class="hero-badge" data-i18n="hub.badge">4 free mini games · No sign-up · Mobile ready</span>
+          <h1 class="hero-title">
+            <span class="line" data-i18n="hub.title1">One-minute games.</span>
+            <span class="line accent" data-i18n="hub.title2">Pure play.</span>
+          </h1>
+          <p class="hero-sub" data-i18n="hub.sub">Four bite-sized arcade games you can finish in a coffee break — a 60-second tennis rally, a mini 2048, a daily five-letter word puzzle, and a holographic memory match.</p>
+          <div class="hero-actions">
+            <a class="btn btn-lg" href="/games/rally60" data-i18n="card.rally.cta">Play Rally 60</a>
+            <a class="btn btn-secondary btn-lg" href="/games/wordmint" data-i18n="hub.ctaDaily">Daily WordMint</a>
+          </div>
+        </div>
+
+        <div class="hero-art" aria-hidden="true">
+          <div class="hero-ring"></div>
+          <div class="sticker sticker-rally">
+            <div class="sticker-art">
+              <svg viewBox="0 0 200 150" width="100%" height="100%" aria-hidden="true">
+                <path d="M14 122c34-12 46-36 52-70" fill="none" stroke="rgba(255,255,255,.65)" stroke-width="4" stroke-linecap="round" stroke-dasharray="2 12"/>
+                <circle cx="122" cy="64" r="40" fill="#efff8c"/>
+                <path d="M92 44c18 12 22 34 8 54" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/>
+                <path d="M152 44c-18 12-22 34-8 54" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/>
+                <rect x="58" y="118" width="84" height="12" rx="6" fill="#17300a" opacity=".85"/>
+              </svg>
+            </div>
+            <div class="sticker-label"><span>Rally 60</span><em>60s</em></div>
+          </div>
+
+          <div class="sticker sticker-merge">
+            <div class="sticker-art">
+              <span class="mini-tile">2</span>
+              <span class="mini-tile">4</span>
+              <span class="mini-tile">8</span>
+              <span class="mini-tile">16</span>
+            </div>
+            <div class="sticker-label"><span>Merge Pulse</span><em>2048</em></div>
+          </div>
+
+          <div class="sticker sticker-word">
+            <div class="sticker-art">
+              <span class="mini-tile is-correct">M</span>
+              <span class="mini-tile is-present">I</span>
+              <span class="mini-tile is-absent">N</span>
+              <span class="mini-tile is-correct">T</span>
+              <span class="mini-tile is-present">S</span>
+            </div>
+            <div class="sticker-label"><span>WordMint</span><em>Daily</em></div>
+          </div>
+
+          <div class="sticker sticker-holo">
+            <div class="sticker-art">
+              <svg viewBox="0 0 120 120" width="72%" height="72%" aria-hidden="true">
+                <path d="M60 14l12.5 27 29.5 3.8-21.8 20.3 5.8 29.2L60 80.2 34 94.3l5.8-29.2L18 44.8 47.5 41z" fill="#ffffff" stroke="rgba(70,50,200,.45)" stroke-width="4" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="sticker-label"><span>Holo</span><em>8 pairs</em></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="stats-strip" aria-label="Your stats">
+        <div class="stat-card">
+          <span class="stat-value" id="stat-plays">0</span>
+          <span class="stat-label" data-i18n="hub.stat.plays">Games played</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-value" id="stat-streak">0 <small>🔥</small></span>
+          <span class="stat-label" data-i18n="hub.stat.streak">Daily streak</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-value" id="stat-rally">0 <small data-i18n="common.points">pts</small></span>
+          <span class="stat-label" data-i18n="hub.stat.rallyBest">Rally 60 best</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-value">4</span>
+          <span class="stat-label" data-i18n="hub.stat.games">Free games</span>
+        </div>
+      </section>
+
+      <section class="section" id="games">
+        <div class="section-head">
+          <div>
+            <h2 data-i18n="hub.gamesTitle">Pick your game</h2>
+            <p data-i18n="hub.gamesSub">Every game works with touch, mouse, and keyboard. High scores are saved on this device.</p>
+          </div>
+        </div>
+
+        <div class="games-grid">
+          <article class="game-card" data-game="rally60">
+            <div class="game-art">
+              <span class="game-index">01</span>
+              <svg viewBox="0 0 200 150" aria-hidden="true">
+                <path d="M20 126c30-14 42-40 46-76" fill="none" stroke="rgba(255,255,255,.7)" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 14"/>
+                <circle cx="118" cy="66" r="42" fill="#f3ff96"/>
+                <path d="M86 46c19 12 23 36 8 56" fill="none" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round"/>
+                <path d="M150 46c-19 12-23 36-8 56" fill="none" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round"/>
+                <rect x="52" y="118" width="94" height="13" rx="6.5" fill="#17300a" opacity=".88"/>
+                <circle cx="176" cy="32" r="8" fill="#ffffff" opacity=".8"/>
+              </svg>
+            </div>
+            <div class="card-body">
+              <span class="tag" data-i18n="card.rally.tag">1-minute arcade tennis</span>
+              <h3 data-i18n="card.rally.name">Rally 60</h3>
+              <p class="desc" data-i18n="card.rally.desc">Move your racket, keep the rally alive. Every hit builds your combo and speeds up the ball — smash for bonus points before 60 seconds run out.</p>
+              <span class="best-line" data-best="rally60">Best: —</span>
+              <a class="play-link" href="/games/rally60"><span data-i18n="card.rally.cta">Play Rally 60</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              </a>
+            </div>
+          </article>
+
+          <article class="game-card" data-game="merge">
+            <div class="game-art">
+              <span class="game-index">02</span>
+              <svg viewBox="0 0 200 150" aria-hidden="true">
+                <rect x="28" y="14" width="66" height="56" rx="13" fill="#ffffff" opacity=".94"/>
+                <text x="61" y="53" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="28" fill="#5a4200">2</text>
+                <rect x="106" y="14" width="66" height="56" rx="13" fill="#ffe9b0"/>
+                <text x="139" y="53" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="28" fill="#5a4200">4</text>
+                <rect x="28" y="80" width="66" height="56" rx="13" fill="#ffd08f"/>
+                <text x="61" y="119" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="28" fill="#5a2a00">8</text>
+                <rect x="106" y="80" width="66" height="56" rx="13" fill="#4a1a08" opacity=".9"/>
+                <text x="139" y="119" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="26" fill="#ffffff">16</text>
+              </svg>
+            </div>
+            <div class="card-body">
+              <span class="tag" data-i18n="card.merge.tag">4×4 slide puzzle</span>
+              <h3 data-i18n="card.merge.name">Merge Pulse</h3>
+              <p class="desc" data-i18n="card.merge.desc">Swipe or press the arrow keys to slide tiles together. Double matching numbers, chase 2048, and keep one Undo for tight spots.</p>
+              <span class="best-line" data-best="merge">Best: —</span>
+              <a class="play-link" href="/games/merge-pulse"><span data-i18n="card.merge.cta">Play Merge Pulse</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              </a>
+            </div>
+          </article>
+
+          <article class="game-card" data-game="wordmint">
+            <div class="game-art">
+              <span class="game-index">03</span>
+              <svg viewBox="0 0 200 150" aria-hidden="true">
+                <g font-family="Space Grotesk, sans-serif" font-weight="700" font-size="24" text-anchor="middle">
+                  <rect x="16" y="48" width="32" height="40" rx="8" fill="#13966a"/><text x="32" y="76" fill="#ffffff">M</text>
+                  <rect x="52" y="48" width="32" height="40" rx="8" fill="#f2c230"/><text x="68" y="76" fill="#1c1500">I</text>
+                  <rect x="88" y="48" width="32" height="40" rx="8" fill="#67736d"/><text x="104" y="76" fill="#ffffff">N</text>
+                  <rect x="124" y="48" width="32" height="40" rx="8" fill="#13966a"/><text x="140" y="76" fill="#ffffff">T</text>
+                  <rect x="160" y="48" width="32" height="40" rx="8" fill="rgba(8,50,35,.75)"/><text x="176" y="76" fill="#ffffff">?</text>
+                </g>
+                <path d="M26 122h148" stroke="rgba(255,255,255,.7)" stroke-width="5" stroke-linecap="round" stroke-dasharray="4 10"/>
+              </svg>
+            </div>
+            <div class="card-body">
+              <span class="tag" data-i18n="card.word.tag">Daily 5-letter word</span>
+              <h3 data-i18n="card.word.name">WordMint Daily</h3>
+              <p class="desc" data-i18n="card.word.desc">Six guesses, one fresh five-letter word every day. Share your green-and-yellow grid in a tap — or hop into unlimited practice mode.</p>
+              <span class="best-line" data-best="wordmint">Daily</span>
+              <a class="play-link" href="/games/wordmint"><span data-i18n="card.word.cta">Play today's WordMint</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              </a>
+            </div>
+          </article>
+
+          <article class="game-card" data-game="holomatch">
+            <div class="game-art">
+              <span class="game-index">04</span>
+              <svg viewBox="0 0 200 150" aria-hidden="true">
+                <g transform="rotate(-10 78 76)">
+                  <rect x="42" y="24" width="72" height="100" rx="14" fill="#ffffff" opacity=".92"/>
+                  <path d="M78 46l9 19 21 2.7-15.6 14.5 4.2 20.9L78 92.4 59.4 103.1l4.2-20.9L48 67.7 69 65z" fill="#7c6cf5"/>
+                </g>
+                <g transform="rotate(9 128 78)">
+                  <rect x="92" y="28" width="72" height="100" rx="14" fill="#1c1445" opacity=".92"/>
+                  <path d="M128 52c14 14 21 25 21 36a21 21 0 0 1-42 0c0-11 7-22 21-36z" fill="#ff8d70"/>
+                </g>
+              </svg>
+            </div>
+            <div class="card-body">
+              <span class="tag" data-i18n="card.holo.tag">Speed card match</span>
+              <h3 data-i18n="card.holo.name">Holo Match</h3>
+              <p class="desc" data-i18n="card.holo.desc">Flip the holographic cards, memorize the symbols, and clear all eight pairs in as few moves and seconds as possible.</p>
+              <span class="best-line" data-best="holomatch">Best: —</span>
+              <a class="play-link" href="/games/holo-match"><span data-i18n="card.holo.cta">Play Holo Match</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              </a>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="why-title">
+        <div class="section-head">
+          <h2 id="why-title" data-i18n="hub.whyTitle">Why PlayMint?</h2>
+        </div>
+        <div class="why-grid">
+          <div class="why-card">
+            <div class="why-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 19h16"/></svg></div>
+            <h3 data-i18n="hub.why1t">Zero downloads</h3>
+            <p data-i18n="hub.why1d">Pure HTML5 — each game opens in a second and weighs less than a photo.</p>
+          </div>
+          <div class="why-card">
+            <div class="why-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></div>
+            <h3 data-i18n="hub.why2t">No account needed</h3>
+            <p data-i18n="hub.why2d">No sign-up, no email. Your best scores stay in your browser.</p>
+          </div>
+          <div class="why-card">
+            <div class="why-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M7 9v6M4 12h6M16 10h.01M19 14h.01"/></svg></div>
+            <h3 data-i18n="hub.why3t">Touch + keyboard</h3>
+            <p data-i18n="hub.why3d">Swipe on your phone or use the arrow keys on your laptop — every game is built for both.</p>
+          </div>
+          <div class="why-card">
+            <div class="why-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7Z"/></svg></div>
+            <h3 data-i18n="hub.why4t">Dark mode &amp; sound</h3>
+            <p data-i18n="hub.why4d">Switch to night mode with one tap. Sound effects are optional and off by default.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section hub-lower">
+        <div>
+          <div class="section-head">
+            <h2 data-i18n="hub.faqTitle">Questions, answered</h2>
+          </div>
+          <div class="faq-list">
+            <details class="faq-item">
+              <summary data-i18n="hub.faq1q">Is PlayMint really free?</summary>
+              <p class="faq-a" data-i18n="hub.faq1a">Yes. All four games are free to play with no account. Ad slots on the page help keep PlayMint free — they sit outside the play area and never block your game.</p>
+            </details>
+            <details class="faq-item">
+              <summary data-i18n="hub.faq2q">Where are my scores stored?</summary>
+              <p class="faq-a" data-i18n="hub.faq2a">In your browser local storage. Nothing is sent to a server, so clearing your browser data will reset your records.</p>
+            </details>
+            <details class="faq-item">
+              <summary data-i18n="hub.faq3q">How does the daily word puzzle work?</summary>
+              <p class="faq-a" data-i18n="hub.faq3a">WordMint Daily picks the same five-letter word for everyone each day, based on the UTC date. A new puzzle unlocks at 00:00 UTC. Practice mode gives you unlimited random words.</p>
+            </details>
+            <details class="faq-item">
+              <summary data-i18n="hub.faq4q">Can I add PlayMint to my home screen?</summary>
+              <p class="faq-a" data-i18n="hub.faq4a">Yes — use your browser menu (Add to Home Screen on iPhone, Install app on Android/Chrome). PlayMint also loads fast on repeat visits.</p>
+            </details>
+          </div>
+        </div>
+        <aside class="about-card">
+          <h2 data-i18n="hub.aboutTitle">About PlayMint</h2>
+          <p data-i18n="hub.aboutText">PlayMint is a tiny arcade of original browser games made for quick breaks. Every game is built with plain HTML, CSS, and JavaScript for instant loading and smooth play on phones and desktops alike. No apps, no sign-up — pick a game and play.</p>
+          <div class="about-chips">
+            <span class="pill">🎾 Rally 60</span>
+            <span class="pill">🧩 Merge Pulse</span>
+            <span class="pill">🔤 WordMint Daily</span>
+            <span class="pill">🃏 Holo Match</span>
+          </div>
+        </aside>
+      </section>
+
+      <div class="ad-slot ad-wide" data-slot="bottom"></div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div class="footer-brand">
+        <a class="brand" href="/" aria-label="PlayMint">
+          <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true">
+            <rect x="2" y="2" width="60" height="60" rx="17" fill="#10a36f"/>
+            <path d="M25 19.5v25L45 32z" fill="#fff"/>
+            <circle cx="48" cy="17" r="5.5" fill="#ffd43b"/>
+          </svg>
+          <span class="brand-name">Play<span>Mint</span></span>
+        </a>
+        <p data-i18n="footer.tagline">Free one-minute browser games. No downloads, no sign-up — just quick fun for your coffee break.</p>
+      </div>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="/" data-i18n="nav.games">Games</a>
+        <a href="/games/wordmint" data-i18n="nav.daily">Daily Puzzle</a>
+        <a href="/privacy" data-i18n="nav.privacy">Privacy Policy</a>
+        <a href="/terms" data-i18n="nav.terms">Terms of Use</a>
+        <a href="https://github.com/yunitop/playmint-arcade" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+      <p class="footer-copy">© 2026 PlayMint · <span data-i18n="footer.copy">All scores stay in your browser.</span></p>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="/config.js"></script>
+  <script type="module" src="/js/hub.js"></script>
+</body>
+</html>

@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy Policy | PlayMint</title>
+  <meta name="description" content="PlayMint privacy policy: no accounts, no personal information collected. Scores and settings stay in your browser. Learn how advertising and hosting logs are handled.">
+  <meta name="theme-color" content="#f4f7f3">
+  <meta name="google-adsense-account" content="ca-pub-8178038610908076">
+  <meta property="og:title" content="Privacy Policy | PlayMint">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://playmint-arcade.vercel.app/privacy">
+  <meta property="og:site_name" content="PlayMint">
+  <link rel="canonical" href="https://playmint-arcade.vercel.app/privacy">
+  <meta property="og:image" content="https://playmint-arcade.vercel.app/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://playmint-arcade.vercel.app/og-image.png">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <script>
+    (function () {
+      try {
+        var p = JSON.parse(localStorage.getItem('pm:prefs') || '{}');
+        var t = p.theme || 'system';
+        var dark = t === 'dark' || (t === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+        document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+        if (p.lang) document.documentElement.lang = p.lang;
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body data-page="privacy">
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="/" aria-label="PlayMint">
+        <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true">
+          <defs>
+            <linearGradient id="pmg" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#5ff0b4"/>
+              <stop offset="1" stop-color="#0b9a68"/>
+            </linearGradient>
+          </defs>
+          <rect x="2" y="2" width="60" height="60" rx="17" fill="url(#pmg)"/>
+          <path d="M25 19.5v25L45 32z" fill="#fff"/>
+          <circle cx="48" cy="17" r="5.5" fill="#ffd43b"/>
+        </svg>
+        <span class="brand-name">Play<span>Mint</span></span>
+      </a>
+      <nav class="main-nav" aria-label="Primary">
+        <a href="/" data-i18n="nav.games">Games</a>
+        <a href="/games/wordmint" data-i18n="nav.daily">Daily Puzzle</a>
+      </nav>
+      <div class="header-controls">
+        <div class="lang-picker">
+          <select id="lang-select" data-i18n-aria="a11y.lang" aria-label="Language"></select>
+        </div>
+        <button id="sound-btn" class="icon-btn" type="button" aria-pressed="false" data-i18n-aria="a11y.sound" aria-label="Toggle sound effects">
+          <svg class="icon-sound-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6.5 9H3v6h3.5L11 19V5Z"/><path d="m16 9 5 6m0-6-5 6"/></svg>
+          <svg class="icon-sound-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6.5 9H3v6h3.5L11 19V5Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>
+        </button>
+        <button id="theme-btn" class="icon-btn" type="button" aria-pressed="false" data-i18n-aria="a11y.theme" aria-label="Toggle light or dark theme">
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7Z"/></svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="game-page">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <a href="/">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+          <span data-i18n="nav.games">Games</span>
+        </a>
+        <span class="sep">/</span>
+        <span aria-current="page" data-i18n="nav.privacy">Privacy Policy</span>
+      </nav>
+
+      <article class="legal-page">
+        <h1 data-i18n="privacy.title">Privacy Policy</h1>
+        <p class="updated" data-i18n="legal.updated">Last updated: December 22, 2026</p>
+        <div class="legal-card">
+          <p class="intro" data-i18n="privacy.intro">PlayMint is a free, static arcade of browser games. This page explains, in plain language, what happens to your information when you play.</p>
+
+          <h2 data-i18n="privacy.h1">1. What we collect</h2>
+          <p data-i18n="privacy.p1">PlayMint does not ask you to create an account and does not collect your name, email address, or phone number. Game progress, high scores, and settings (theme, language, sound) are stored only in your browser local storage and are never sent to us.</p>
+
+          <h2 data-i18n="privacy.h2">2. Advertising</h2>
+          <p data-i18n="privacy.p2">If advertisements are shown on this site (for example through Google AdSense), Google and its partners may use cookies to serve ads based on your visits to this and other websites. You can opt out of personalized advertising in your Google Ads Settings at adssettings.google.com.</p>
+
+          <h2 data-i18n="privacy.h3">3. Hosting logs and analytics</h2>
+          <p data-i18n="privacy.p3">Our hosting provider (Vercel) may record standard request data such as IP address, browser type, and the page requested for security and performance purposes. We do not build profiles across websites and do not sell data.</p>
+
+          <h2 data-i18n="privacy.h4">4. Children</h2>
+          <p data-i18n="privacy.p4">PlayMint is a general-audience site and is not directed at children under 13. We do not knowingly collect personal information from anyone.</p>
+
+          <h2 data-i18n="privacy.h5">5. Your choices</h2>
+          <p data-i18n="privacy.p5">You can clear your scores and settings at any time by clearing site data in your browser. Blocking cookies or ad scripts will not stop you from playing the games.</p>
+
+          <h2 data-i18n="privacy.h6">6. Changes and contact</h2>
+          <p data-i18n="privacy.p6">We may update this policy from time to time; the latest version will always be posted on this page. If you have a question, open an issue on the PlayMint GitHub repository.</p>
+        </div>
+        <div class="ad-slot ad-wide" data-slot="bottom"></div>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div class="footer-brand">
+        <a class="brand" href="/" aria-label="PlayMint">
+          <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true">
+            <rect x="2" y="2" width="60" height="60" rx="17" fill="#10a36f"/>
+            <path d="M25 19.5v25L45 32z" fill="#fff"/>
+            <circle cx="48" cy="17" r="5.5" fill="#ffd43b"/>
+          </svg>
+          <span class="brand-name">Play<span>Mint</span></span>
+        </a>
+        <p data-i18n="footer.tagline">Free one-minute browser games. No downloads, no sign-up — just quick fun for your coffee break.</p>
+      </div>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="/" data-i18n="nav.games">Games</a>
+        <a href="/games/wordmint" data-i18n="nav.daily">Daily Puzzle</a>
+        <a href="/privacy" data-i18n="nav.privacy" aria-current="page">Privacy Policy</a>
+        <a href="/terms" data-i18n="nav.terms">Terms of Use</a>
+        <a href="https://github.com/yunitop/playmint-arcade" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+      <p class="footer-copy">© 2026 PlayMint · <span data-i18n="footer.copy">All scores stay in your browser.</span></p>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="/config.js"></script>
+  <script type="module" src="/js/static-page.js"></script>
+</body>
+</html>
