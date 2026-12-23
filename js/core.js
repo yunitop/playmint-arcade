@@ -216,6 +216,40 @@ class Sfx {
       case 'lose':
         [392, 330, 262].forEach((f, i) => this.tone({ freq: f, dur: 0.18, type: 'sine', vol: 0.07, delay: i * 0.13 }));
         break;
+      case 'bmMove':
+        this.tone({ freq: 260, dur: 0.03, type: 'square', vol: 0.025 });
+        break;
+      case 'bmRotate':
+        this.tone({ freq: 420, freqEnd: 520, dur: 0.05, type: 'triangle', vol: 0.05 });
+        break;
+      case 'bmHold':
+        this.tone({ freq: 480, freqEnd: 640, dur: 0.06, type: 'sine', vol: 0.05 });
+        break;
+      case 'bmDrop':
+        this.tone({ freq: 210, freqEnd: 90, dur: 0.08, type: 'triangle', vol: 0.09 });
+        break;
+      case 'bmLock':
+        this.tone({ freq: 150, dur: 0.05, type: 'sine', vol: 0.06 });
+        break;
+      case 'bmClear': {
+        const lines = Math.min(opts.lines || 1, 3);
+        [523, 659, 784].slice(0, lines + 1).forEach((f, i) =>
+          this.tone({ freq: f, dur: 0.09, type: 'triangle', vol: 0.08, delay: i * 0.05 })
+        );
+        break;
+      }
+      case 'bmQuad':
+        [523, 659, 784, 1047, 1319].forEach((f, i) =>
+          this.tone({ freq: f, dur: 0.12, type: 'triangle', vol: 0.09, delay: i * 0.05 })
+        );
+        this.tone({ freq: 1047, freqEnd: 1568, dur: 0.22, type: 'sawtooth', vol: 0.05, delay: 0.26 });
+        break;
+      case 'bmLevelUp':
+        this.tone({ freq: 660, freqEnd: 990, dur: 0.16, type: 'sine', vol: 0.07 });
+        break;
+      case 'bmGameOver':
+        [440, 370, 294, 220].forEach((f, i) => this.tone({ freq: f, dur: 0.2, type: 'sine', vol: 0.07, delay: i * 0.14 }));
+        break;
       default:
         break;
     }
@@ -421,7 +455,10 @@ export function initCore() {
       langSelect.appendChild(opt);
     }
     langSelect.value = prefs.lang;
-    langSelect.addEventListener('change', () => setLang(langSelect.value));
+    langSelect.addEventListener('change', () => {
+      setLang(langSelect.value);
+      langSelect.blur();
+    });
   }
 
   const themeBtn = document.getElementById('theme-btn');

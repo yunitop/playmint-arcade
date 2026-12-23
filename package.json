@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "PlayMint — a tiny arcade of free one-minute browser games (Rally 60, Merge Pulse, WordMint Daily, Holo Match). 100% static HTML/CSS/JS, zero serverless functions.",
+  "description": "PlayMint — a tiny arcade of free one-minute browser games (Rally 60, Merge Pulse, WordMint Daily, Holo Match, BlockMint). 100% static HTML/CSS/JS, zero serverless functions.",
   "scripts": {
     "test": "node --test tests/",
     "serve": "python3 -m http.server 4173"

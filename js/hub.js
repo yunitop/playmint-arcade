@@ -38,7 +38,7 @@ function render() {
 
   document.querySelectorAll('[data-best]').forEach((el) => {
     const game = el.dataset.best;
-    if (game === 'rally60' || game === 'merge') {
+    if (game === 'rally60' || game === 'merge' || game === 'blockmint') {
       const best = Number(getBest(game, 0)) || 0;
       el.textContent = best > 0 ? t('card.bestScore', { v: formatNumber(best) }) : t('common.notPlayed');
     } else if (game === 'holomatch') {

@@ -1,7 +1,7 @@
 {
   "name": "PlayMint — One-Minute Browser Games",
   "short_name": "PlayMint",
-  "description": "Four free one-minute browser games: Rally 60, Merge Pulse, WordMint Daily and Holo Match.",
+  "description": "Five free one-minute browser games: Rally 60, Merge Pulse, WordMint Daily, Holo Match and BlockMint.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
