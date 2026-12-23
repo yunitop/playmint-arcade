@@ -2657,6 +2657,7 @@ body[data-page='blockmint'] {
   top: 12%;
   transform: translate(-50%, 0) scale(0.9);
   z-index: 3;
+  width: max-content;
   max-width: calc(100% - 18px);
   padding: 6px 12px;
   border-radius: 16px;
